@@ -1,0 +1,15 @@
+[Unit]
+Description=Update the Tailscale Docker Compose stack of %i
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+# The instance name is the user that owns the checkout in ~/tailscale.
+User=%i
+WorkingDirectory=~
+# git runs as that user; the "+" prefix runs docker as root.
+ExecStart=git -C tailscale pull --ff-only
+ExecStart=+docker compose --project-directory tailscale pull --quiet
+ExecStart=+docker compose --project-directory tailscale up -d --remove-orphans

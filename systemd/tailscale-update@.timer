@@ -1,5 +1,5 @@
 [Unit]
-Description=Update the Tailscale Docker Compose stack daily
+Description=Update the Tailscale Docker Compose stack of %i daily
 
 [Timer]
 OnCalendar=*-*-* 06:00:00

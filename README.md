@@ -19,14 +19,13 @@ Renovate bumps the image tag (and digest) in `compose.yaml`.
 
 ## Automatic updates
 
-A systemd timer pulls this repository and redeploys the stack daily at 06:00 (server local time). The units live in `systemd/` and are linked, not copied, so editing them in the repository takes effect after a reload:
+A systemd timer pulls this repository and redeploys the stack daily at 06:00 (server local time). The units are templates in `systemd/`; the instance name is the user that owns the checkout in `~/tailscale`. They are linked, not copied, so editing them in the repository takes effect after a reload. Replace `USER` with that user:
 
-    sudo systemctl link ~/tailscale/systemd/tailscale-update.service ~/tailscale/systemd/tailscale-update.timer
-    sudo systemctl enable --now tailscale-update.timer
+    sudo systemctl link ~USER/tailscale/systemd/tailscale-update@.service ~USER/tailscale/systemd/tailscale-update@.timer
+    sudo systemctl enable --now tailscale-update@USER.timer
 
 After changing a unit file: `sudo systemctl daemon-reload`.
 
-Run it now: `sudo systemctl start tailscale-update.service`. Logs: `journalctl -u tailscale-update`. Next run: `systemctl list-timers tailscale-update`.
+Run it now: `sudo systemctl start tailscale-update@USER.service`. Logs: `journalctl -u tailscale-update@USER`. Next run: `systemctl list-timers 'tailscale-update@*'`.
 
-The service pulls as the repository owner and runs `docker compose` as root. Whatever lands on `main` is deployed the next morning, so keep push access tight.
-
+The service pulls as `USER` and runs `docker compose` as root. Whatever lands on `main` is deployed the next morning, so keep push access tight. Requirements: systemd 239 or newer, `git` and `docker` on the default service `PATH`, and the checkout in `~/tailscale`.
