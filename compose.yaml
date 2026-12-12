@@ -18,6 +18,7 @@ services:
       TS_USERSPACE: "false"
       TS_ACCEPT_DNS: ${TS_ACCEPT_DNS:-false}
       TS_EXTRA_ARGS: ${TS_EXTRA_ARGS:-}
+      TS_DEBUG_FIREWALL_MODE: ${TS_DEBUG_FIREWALL_MODE:-}
     volumes:
       - state:/var/lib/tailscale
     logging:
