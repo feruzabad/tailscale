@@ -1,0 +1,14 @@
+[Unit]
+Description=Update the Tailscale Docker Compose stack
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=debian
+WorkingDirectory=/home/debian/tailscale
+# git runs as the repository owner; the "+" prefix runs docker as root.
+ExecStart=/usr/bin/git pull --ff-only
+ExecStart=+/usr/bin/docker compose pull --quiet
+ExecStart=+/usr/bin/docker compose up -d --remove-orphans
