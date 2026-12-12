@@ -4,6 +4,7 @@
     "config:recommended",
     ":enableVulnerabilityAlerts"
   ],
+  "minimumReleaseAge": "7 days",
   "packageRules": [
     {
       "description": "Automerge minor and patch updates",
